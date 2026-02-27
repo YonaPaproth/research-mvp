@@ -1,0 +1,41 @@
+{
+    "name": "normalize_entities",
+    "nodes": [
+        {
+            "parameters": {},
+            "name": "Webhook Trigger",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "functionCode": "for (const item of items) {\n  item.json.name = item.json.name.toUpperCase().trim();\n}\nreturn items;"
+            },
+            "name": "Code Normalize",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 1,
+            "position": [
+                450,
+                300
+            ]
+        }
+    ],
+    "connections": {
+        "Webhook Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Code Normalize",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {}
+}

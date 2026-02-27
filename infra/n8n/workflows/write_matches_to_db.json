@@ -1,0 +1,42 @@
+{
+    "name": "write_matches_to_db",
+    "nodes": [
+        {
+            "parameters": {},
+            "name": "Webhook Trigger",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "executeQuery",
+                "query": "INSERT INTO matches (entity_id, sanctions_entry_id, score, method) VALUES ($1, $2, $3, $4)"
+            },
+            "name": "Postgres Write Match",
+            "type": "n8n-nodes-base.postgres",
+            "typeVersion": 1,
+            "position": [
+                450,
+                300
+            ]
+        }
+    ],
+    "connections": {
+        "Webhook Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Postgres Write Match",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {}
+}
